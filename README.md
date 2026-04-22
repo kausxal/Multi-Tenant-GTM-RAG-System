@@ -1,4 +1,4 @@
-# Open-Source Multi-Tenant GTM RAG System
+# Multi-Tenant GTM RAG System
 
 A production-ready, multi-tenant Retrieval-Augmented Generation (RAG) backend designed specifically for Go-To-Market (GTM) agencies and B2B sales teams. 
 
