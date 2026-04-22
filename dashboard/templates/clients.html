@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clients - GTM RAG Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 p-8">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold">Clients</h1>
+            <a href="/dashboard" class="text-blue-400 hover:text-blue-300">Back to Reviews</a>
+        </div>
+        
+        <div class="grid gap-6">
+            {% for client in clients %}
+            <div class="bg-gray-800 p-6 rounded-lg shadow-lg border border-gray-700">
+                <h2 class="text-xl font-semibold">{{ client.company_name }}</h2>
+                <p class="text-gray-400 mb-4">ID: {{ client.client_id }}</p>
+                <p class="text-sm">Status: <span class="text-green-400">{{ client.status }}</span></p>
+                <p class="text-sm text-gray-400">Onboarded: {{ client.onboarded_at }}</p>
+            </div>
+            {% else %}
+            <p class="text-gray-400">No clients found.</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

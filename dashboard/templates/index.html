@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTM RAG Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 p-8">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold">Pending Reviews</h1>
+            <a href="/dashboard/clients" class="text-blue-400 hover:text-blue-300">View Clients</a>
+        </div>
+        
+        <div class="grid gap-6">
+            {% for gen in generations %}
+            <div class="bg-gray-800 p-6 rounded-lg shadow-lg border border-gray-700">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h2 class="text-xl font-semibold">{{ gen.first_name }} {{ gen.last_name }}</h2>
+                        <p class="text-gray-400">{{ gen.title }} at {{ gen.company }}</p>
+                    </div>
+                    <span class="px-3 py-1 bg-blue-900 text-blue-200 rounded-full text-sm">
+                        Confidence: {{ gen.parsed_output.confidence_score }}
+                    </span>
+                </div>
+                
+                <div class="mb-4">
+                    <p class="text-sm text-gray-400 font-semibold uppercase tracking-wider mb-1">Signal Used</p>
+                    <p class="text-gray-300">{{ gen.parsed_output.signal_used or 'None' }}</p>
+                </div>
+                
+                <div class="mb-6 bg-gray-900 p-4 rounded border border-gray-700">
+                    {% if gen.parsed_output.subject %}
+                    <p class="font-bold mb-2">Subject: {{ gen.parsed_output.subject }}</p>
+                    {% endif %}
+                    <p class="whitespace-pre-wrap">{{ gen.parsed_output.message }}</p>
+                </div>
+                
+                <div class="flex gap-4">
+                    <form action="/dashboard/{{ gen.generation_id }}/approve" method="POST">
+                        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded font-medium">Approve</button>
+                    </form>
+                    
+                    <form action="/dashboard/{{ gen.generation_id }}/reject" method="POST" class="flex gap-2 w-full max-w-md">
+                        <input type="text" name="reason" placeholder="Rejection reason..." required class="flex-1 bg-gray-700 border-gray-600 rounded px-4 py-2 text-white placeholder-gray-400">
+                        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded font-medium">Reject</button>
+                    </form>
+                    
+                    <button type="button" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded font-medium" onclick="alert('Edit logic to be implemented')">Edit</button>
+                </div>
+            </div>
+            {% else %}
+            <p class="text-gray-400">No pending reviews at the moment.</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
